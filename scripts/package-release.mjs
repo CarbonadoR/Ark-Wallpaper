@@ -43,11 +43,11 @@ for(const target of targets){
    for(const name of ['Start-Wallpaper.command','README-MACOS.txt'])fs.copyFileSync(path.join('macos/release',name),path.join(stage,name));
    fs.chmodSync(path.join(stage,'Start-Wallpaper.command'),0o755);
    const app=path.join(native,'Arknights Dynamic Wallpaper.app'),contents=path.join(app,'Contents'),bin=path.join(contents,'MacOS');fs.mkdirSync(bin,{recursive:true});
-   const sources=fs.readdirSync('macos/Sources/ArknightsWallpaper').filter(n=>n.endsWith('.swift')).map(n=>path.join('macos/Sources/ArknightsWallpaper',n));
+   const sources=fs.readdirSync('macos/Sources/ArknightsWallpaper').filter(n=>n.endsWith('.swift')).sort().map(n=>path.join('macos/Sources/ArknightsWallpaper',n));
    const binaries=[];
    for(const arch of ['arm64','x86_64']){
     const binary=path.join(output,`ArknightsWallpaper-${arch}`);binaries.push(binary);
-    run('swiftc',['-O','-file-prefix-map',`${root}=.`,'-parse-as-library','-target',`${arch}-apple-macos13.0`,'-framework','AppKit','-framework','CoreGraphics','-framework','WebKit',...sources,'-o',binary]);
+    run('swiftc',['-O','-file-prefix-map',`${root}=.`,'-parse-as-library','-target',`${arch}-apple-macos13.0`,'-framework','AppKit','-framework','CoreGraphics','-framework','SwiftUI','-framework','WebKit',...sources,'-o',binary]);
    }
    run('lipo',['-create',...binaries,'-output',path.join(bin,'ArknightsWallpaper')]);
    const plist=fs.readFileSync('macos/Info.plist','utf8').replace('__PROJECT_ROOT__','').replace('__NPM_PATH__','/usr/bin/env').replace('__SERVER_URL__','http://127.0.0.1:8791');

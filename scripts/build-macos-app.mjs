@@ -19,7 +19,7 @@ const npmPath = execFileSync("/usr/bin/which", ["npm"], { encoding: "utf8" }).tr
 
 await fs.rm(appDir, { recursive: true, force: true });
 await fs.mkdir(executableDir, { recursive: true });
-execFileSync("/usr/bin/swiftc", ["-O", "-parse-as-library", "-framework", "AppKit", "-framework", "CoreGraphics", "-framework", "WebKit", ...sourcePaths, "-o", executablePath], { cwd: rootDir, stdio: "inherit" });
+execFileSync("/usr/bin/swiftc", ["-O", "-parse-as-library", "-framework", "AppKit", "-framework", "CoreGraphics", "-framework", "SwiftUI", "-framework", "WebKit", ...sourcePaths, "-o", executablePath], { cwd: rootDir, stdio: "inherit" });
 const template = await fs.readFile(path.join(rootDir, "macos", "Info.plist"), "utf8");
 const plist = template.replace("__PROJECT_ROOT__", escapeXML(rootDir)).replace("__NPM_PATH__", escapeXML(npmPath)).replace("__SERVER_URL__", escapeXML(`http://${config.host}:${config.port}`));
 await fs.writeFile(path.join(contentsDir, "Info.plist"), plist);
